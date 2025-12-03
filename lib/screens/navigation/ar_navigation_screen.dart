@@ -5,16 +5,16 @@ import 'package:camera/camera.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter_compass/flutter_compass.dart';
-import '../../models/destination.dart';
+import '../../models/property.dart';
 import '../../theme/app_theme.dart';
-import '../information/destination_detail_screen.dart';
+import '../information/property_detail_screen.dart';
 
 class ARNavigationScreen extends StatefulWidget {
-  final List<Destination> destinations;
+  final List<Property> properties;
 
   const ARNavigationScreen({
     super.key,
-    required this.destinations,
+    required this.properties,
   });
 
   @override
@@ -29,7 +29,6 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
   Position? _currentPosition;
   double? _compassHeading;
   StreamSubscription<CompassEvent>? _compassSubscription;
-  double _deviceHeading = 0.0;
   List<ARPoint> _arPoints = [];
   bool _demoMode = false; // Режим демо для тестирования
   bool _showDebugInfo = true; // Показывать отладочную информацию
@@ -159,7 +158,6 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
       if (mounted && event.heading != null) {
         setState(() {
           _compassHeading = event.heading;
-          _deviceHeading = event.heading!;
         });
         _calculateARPoints();
       }
@@ -169,7 +167,6 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
       if (mounted) {
         setState(() {
           _compassHeading = 0;
-          _deviceHeading = 0;
         });
         _calculateARPoints();
       }
@@ -194,19 +191,19 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
     debugPrint('📍 AR: Позиция - Lat: $userLat, Lng: $userLng');
     debugPrint('🧭 AR: Направление - $heading°');
 
-    _arPoints = widget.destinations.map((destination) {
+    _arPoints = widget.properties.map((property) {
       final distance = Geolocator.distanceBetween(
         userLat,
         userLng,
-        destination.latitude,
-        destination.longitude,
+        property.latitude,
+        property.longitude,
       );
 
       final bearing = Geolocator.bearingBetween(
         userLat,
         userLng,
-        destination.latitude,
-        destination.longitude,
+        property.latitude,
+        property.longitude,
       );
 
       // Вычисляем угол относительно направления устройства
@@ -216,7 +213,7 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
       while (relativeAngle < -180) relativeAngle += 360;
 
       return ARPoint(
-        destination: destination,
+        property: property,
         distance: distance,
         bearing: bearing,
         relativeAngle: relativeAngle,
@@ -448,8 +445,8 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => DestinationDetailScreen(
-                        destination: arPoint.destination,
+                      builder: (context) => PropertyDetailScreen(
+                        property: arPoint.property,
                       ),
                     ),
                   );
@@ -479,7 +476,7 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
                           const SizedBox(width: 4),
                           Expanded(
                             child: Text(
-                              arPoint.destination.name,
+                              arPoint.property.name,
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 12,
@@ -522,7 +519,7 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            arPoint.destination.rating.toString(),
+                            arPoint.property.rating.toStringAsFixed(1),
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 11,
@@ -553,7 +550,7 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Text(
-                      'Достопримечательностер табылмады',
+                      'Жақын объектілер табылмады',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 14,
@@ -564,8 +561,8 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
                     const SizedBox(height: 8),
                     Text(
                       _demoMode
-                          ? 'Демо режимде координаты: 43.65, 51.2 (центр Мангистау)'
-                          : 'Жақын маңдағы достопримечательностер жоқ. Демо режимін қолданып көріңіз.',
+                          ? 'Демо режим координаттары: 51.129, 71.43'
+                          : 'Көрсетілімге қолжетімді объектілер аймақта табылмады. Демо режимін қосып көріңіз.',
                       style: const TextStyle(
                         color: Colors.white70,
                         fontSize: 12,
@@ -607,7 +604,7 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
                   const SizedBox(width: 8),
                   const Expanded(
                     child: Text(
-                      'Камераны айналдырып, достопримечательностерді көріңіз',
+                      'Камераны бағыттап, объектілерді AR форматында қараңыз',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 12,
@@ -626,13 +623,13 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
 }
 
 class ARPoint {
-  final Destination destination;
+  final Property property;
   final double distance;
   final double bearing;
   final double relativeAngle;
 
   ARPoint({
-    required this.destination,
+    required this.property,
     required this.distance,
     required this.bearing,
     required this.relativeAngle,

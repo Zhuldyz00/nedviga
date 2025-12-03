@@ -15,16 +15,16 @@ void main() async {
     debugPrint('Firebase initialization error: $e');
     rethrow;
   }
-  runApp(const TourismApp());
+  runApp(const NedvigaApp());
 }
 
-class TourismApp extends StatelessWidget {
-  const TourismApp({super.key});
+class NedvigaApp extends StatelessWidget {
+  const NedvigaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Туристік платформа',
+      title: 'Nedviga · Жылжымайтын мүлік платформасы',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       localizationsDelegates: const [

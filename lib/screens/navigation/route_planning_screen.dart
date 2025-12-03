@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import '../../models/destination.dart';
+import '../../models/property.dart';
 import '../map/map_screen.dart';
 
 class RoutePlanningScreen extends StatefulWidget {
-  final List<Destination> destinations;
+  final List<Property> properties;
 
   const RoutePlanningScreen({
     super.key,
-    required this.destinations,
+    required this.properties,
   });
 
   @override
@@ -18,9 +18,9 @@ class RoutePlanningScreen extends StatefulWidget {
 
 class _RoutePlanningScreenState extends State<RoutePlanningScreen> {
   final MapController _mapController = MapController();
-  Destination? _startPoint;
-  Destination? _endPoint;
-  final List<Destination> _waypoints = [];
+  Property? _startPoint;
+  Property? _endPoint;
+  final List<Property> _waypoints = [];
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,7 @@ class _RoutePlanningScreenState extends State<RoutePlanningScreen> {
                   context,
                   MaterialPageRoute(
                     builder: (context) => MapScreen(
-                      destinations: [
+                      properties: [
                         if (_startPoint != null) _startPoint!,
                         ..._waypoints,
                         if (_endPoint != null) _endPoint!,
@@ -54,7 +54,7 @@ class _RoutePlanningScreenState extends State<RoutePlanningScreen> {
             child: FlutterMap(
               mapController: _mapController,
               options: MapOptions(
-                initialCenter: LatLng(43.65, 51.2),
+                initialCenter: LatLng(51.129, 71.43),
                 initialZoom: 8.0,
                 minZoom: 5.0,
                 maxZoom: 18.0,
@@ -65,7 +65,7 @@ class _RoutePlanningScreenState extends State<RoutePlanningScreen> {
               children: [
                 TileLayer(
                   urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.turizm.app',
+                  userAgentPackageName: 'com.nedviga.app',
                 ),
                 MarkerLayer(
                   markers: [
@@ -129,23 +129,23 @@ class _RoutePlanningScreenState extends State<RoutePlanningScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _buildDestinationSelector(
+                _buildPropertySelector(
                   'Бастапқы нүкте',
                   _startPoint,
-                  (destination) {
+                  (property) {
                     setState(() {
-                      _startPoint = destination;
+                      _startPoint = property;
                     });
                   },
                   Colors.green,
                 ),
                 const SizedBox(height: 12),
-                _buildDestinationSelector(
+                _buildPropertySelector(
                   'Мақсат нүкте',
                   _endPoint,
-                  (destination) {
+                  (property) {
                     setState(() {
-                      _endPoint = destination;
+                      _endPoint = property;
                     });
                   },
                   Colors.red,
@@ -195,14 +195,14 @@ class _RoutePlanningScreenState extends State<RoutePlanningScreen> {
     );
   }
 
-  Widget _buildDestinationSelector(
+  Widget _buildPropertySelector(
     String label,
-    Destination? selected,
-    Function(Destination) onSelect,
+    Property? selected,
+    Function(Property) onSelect,
     Color color,
   ) {
     return InkWell(
-      onTap: () => _showDestinationSelector(label, selected, onSelect),
+      onTap: () => _showPropertySelector(label, selected, onSelect),
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -240,10 +240,10 @@ class _RoutePlanningScreenState extends State<RoutePlanningScreen> {
     );
   }
 
-  void _showDestinationSelector(
+  void _showPropertySelector(
     String label,
-    Destination? current,
-    Function(Destination) onSelect,
+    Property? current,
+    Function(Property) onSelect,
   ) {
     showModalBottomSheet(
       context: context,
@@ -264,10 +264,10 @@ class _RoutePlanningScreenState extends State<RoutePlanningScreen> {
             Expanded(
               child: ListView.builder(
                 shrinkWrap: true,
-                itemCount: widget.destinations.length,
+                itemCount: widget.properties.length,
                 itemBuilder: (context, index) {
-                  final destination = widget.destinations[index];
-                  final isSelected = current?.id == destination.id;
+                  final property = widget.properties[index];
+                  final isSelected = current?.id == property.id;
                   return ListTile(
                     leading: Icon(
                       Icons.place,
@@ -275,9 +275,9 @@ class _RoutePlanningScreenState extends State<RoutePlanningScreen> {
                           ? Theme.of(context).colorScheme.primary
                           : Colors.grey,
                     ),
-                    title: Text(destination.name),
+                    title: Text(property.name),
                     subtitle: Text(
-                      destination.description,
+                      property.description,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -288,7 +288,7 @@ class _RoutePlanningScreenState extends State<RoutePlanningScreen> {
                           )
                         : null,
                     onTap: () {
-                      onSelect(destination);
+                      onSelect(property);
                       Navigator.pop(context);
                     },
                   );
@@ -302,13 +302,13 @@ class _RoutePlanningScreenState extends State<RoutePlanningScreen> {
   }
 
   void _showWaypointSelector() {
-    _showDestinationSelector(
+    _showPropertySelector(
       'Аралық нүкте',
       null,
-      (destination) {
+      (property) {
         setState(() {
-          if (!_waypoints.any((d) => d.id == destination.id)) {
-            _waypoints.add(destination);
+          if (!_waypoints.any((d) => d.id == property.id)) {
+            _waypoints.add(property);
           }
         });
       },

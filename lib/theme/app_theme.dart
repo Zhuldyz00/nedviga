@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  // Простые и лаконичные цвета
-  static const Color primaryColor = Color(0xFF2196F3); // Простой синий
-  static const Color backgroundColor = Color(0xFFFAFAFA); // Почти белый
+  static const Color primaryColor = Color(0xFF1F3C88);
+  static const Color accentColor = Color(0xFF4EA8DE);
+  static const Color backgroundColor = Color(0xFFF5F5F7);
   static const Color surfaceColor = Colors.white;
   static const Color textColor = Color(0xFF212121);
   static const Color textSecondary = Color(0xFF757575);
@@ -14,6 +14,7 @@ class AppTheme {
     scaffoldBackgroundColor: backgroundColor,
     colorScheme: const ColorScheme.light(
       primary: primaryColor,
+      secondary: accentColor,
       surface: surfaceColor,
       background: backgroundColor,
       onPrimary: Colors.white,

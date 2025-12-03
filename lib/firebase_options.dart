@@ -41,46 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCTI7ZcezOcjQy5N0ofqj5q_FeJoSMxabo',
-    appId: '1:71949620557:web:8399b4340db6c8380ed304',
-    messagingSenderId: '71949620557',
-    projectId: 'turizmappzerde',
-    authDomain: 'turizmappzerde.firebaseapp.com',
-    storageBucket: 'turizmappzerde.firebasestorage.app',
+    apiKey: 'AIzaSyA-94fLIgWx-m6h9cFUql-3dXn3Nr6k6hA',
+    appId: '1:401012424796:web:268f5456a67d5d9c6b6699',
+    messagingSenderId: '401012424796',
+    projectId: 'nedviga-ab3d2',
+    authDomain: 'nedviga-ab3d2.firebaseapp.com',
+    storageBucket: 'nedviga-ab3d2.firebasestorage.app',
+    measurementId: 'G-Z0F2VC67S3',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCTI7ZcezOcjQy5N0ofqj5q_FeJoSMxabo',
-    appId: '1:71949620557:android:d837d669900b30c50ed304',
-    messagingSenderId: '71949620557',
-    projectId: 'turizmappzerde',
-    storageBucket: 'turizmappzerde.firebasestorage.app',
+    apiKey: 'AIzaSyD9pJaVdNDT4vVAlqPOwKB37-MmfByx8rg',
+    appId: '1:401012424796:android:928d8fb6b7bb2c3e6b6699',
+    messagingSenderId: '401012424796',
+    projectId: 'nedviga-ab3d2',
+    storageBucket: 'nedviga-ab3d2.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'YOUR_IOS_API_KEY',
-    appId: 'YOUR_IOS_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyAysLzeNh647fzCQ8zY5iYyv9aXggakOOU',
+    appId: '1:401012424796:ios:6d6b620a3500c1466b6699',
+    messagingSenderId: '401012424796',
+    projectId: 'nedviga-ab3d2',
+    storageBucket: 'nedviga-ab3d2.firebasestorage.app',
     iosBundleId: 'com.example.turizm',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'YOUR_MACOS_API_KEY',
-    appId: 'YOUR_MACOS_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyAysLzeNh647fzCQ8zY5iYyv9aXggakOOU',
+    appId: '1:401012424796:ios:6d6b620a3500c1466b6699',
+    messagingSenderId: '401012424796',
+    projectId: 'nedviga-ab3d2',
+    storageBucket: 'nedviga-ab3d2.firebasestorage.app',
     iosBundleId: 'com.example.turizm',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'YOUR_WINDOWS_API_KEY',
-    appId: 'YOUR_WINDOWS_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyA-94fLIgWx-m6h9cFUql-3dXn3Nr6k6hA',
+    appId: '1:401012424796:web:4344be4e1ea97ecf6b6699',
+    messagingSenderId: '401012424796',
+    projectId: 'nedviga-ab3d2',
+    authDomain: 'nedviga-ab3d2.firebaseapp.com',
+    storageBucket: 'nedviga-ab3d2.firebasestorage.app',
+    measurementId: 'G-NBM533HCZB',
   );
-}
 
+}

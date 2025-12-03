@@ -16,8 +16,8 @@ class CommunicationScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           CommunicationOptionCard(
-            title: 'Онлайн-чат',
-            description: 'Онлайн-чат пен хабарламалар',
+            title: 'Агентпен чат',
+            description: 'Объект бойынша сұрақ қойып, құжат сұрау',
             icon: Icons.chat_bubble_outline,
             color: Colors.blue,
             onTap: () {
@@ -31,8 +31,8 @@ class CommunicationScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           CommunicationOptionCard(
-            title: 'Қолдау қызметі',
-            description: 'Help Desk - қолдау қызметі',
+            title: 'Қолдау орталығы',
+            description: 'Құжаттар мен процестер бойынша Help Desk',
             icon: Icons.support_agent,
             color: Colors.green,
             onTap: () {
@@ -46,8 +46,8 @@ class CommunicationScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           CommunicationOptionCard(
-            title: 'Пікір алмасу',
-            description: 'Туристер арасындағы пікір алмасу',
+            title: 'Қауымдастық',
+            description: 'Сатып алушылар тәжірибесі мен ұсыныстар',
             icon: Icons.forum,
             color: Colors.orange,
             onTap: () {
@@ -64,17 +64,17 @@ class CommunicationScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Пікір алмасу'),
+        title: const Text('Қауымдастық'),
         content: const SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('Туристер арасындағы пікір алмасу платформасы:'),
+              Text('Сатып алушылар мен инвесторларға арналған тақырыптар:'),
               SizedBox(height: 16),
-              Text('• Тәжірибелерді бөлісу'),
-              Text('• Кеңестер беру'),
-              Text('• Сұрақтар қою'),
-              Text('• Фотосуреттермен бөлісу'),
+              Text('• Объектіні таңдаудағы лайфхактар'),
+              Text('• Құжат және ипотека процесі'),
+              Text('• Қауіпсіз мәміле бойынша сұрақтар'),
+              Text('• Фото/бейне пікірлер'),
             ],
           ),
         ),
@@ -87,7 +87,7 @@ class CommunicationScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Форумға өту')),
+                const SnackBar(content: Text('Қауымдастық ашылады')),
               );
             },
             child: const Text('Ашу'),

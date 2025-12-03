@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "71949620557",
-    "project_id": "turizmappzerde",
-    "storage_bucket": "turizmappzerde.firebasestorage.app"
+    "project_number": "401012424796",
+    "project_id": "nedviga-ab3d2",
+    "storage_bucket": "nedviga-ab3d2.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:71949620557:android:d837d669900b30c50ed304",
+        "mobilesdk_app_id": "1:401012424796:android:928d8fb6b7bb2c3e6b6699",
         "android_client_info": {
           "package_name": "com.example.turizm"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCTI7ZcezOcjQy5N0ofqj5q_FeJoSMxabo"
+          "current_key": "AIzaSyD9pJaVdNDT4vVAlqPOwKB37-MmfByx8rg"
         }
       ],
       "services": {

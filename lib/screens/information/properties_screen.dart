@@ -1,29 +1,29 @@
 import 'package:flutter/material.dart';
-import '../../models/destination.dart';
-import '../../widgets/destination_card.dart';
-import '../../data/mangystau_destinations.dart';
+import '../../models/property.dart';
+import '../../widgets/property_card.dart';
+import '../../data/featured_properties.dart';
 import '../../theme/app_theme.dart';
 import '../map/map_screen.dart';
-import 'destination_detail_screen.dart';
+import 'property_detail_screen.dart';
 
-class DestinationsScreen extends StatefulWidget {
-  const DestinationsScreen({super.key});
+class PropertiesScreen extends StatefulWidget {
+  const PropertiesScreen({super.key});
 
   @override
-  State<DestinationsScreen> createState() => _DestinationsScreenState();
+  State<PropertiesScreen> createState() => _PropertiesScreenState();
 }
 
-class _DestinationsScreenState extends State<DestinationsScreen> {
+class _PropertiesScreenState extends State<PropertiesScreen> {
   final TextEditingController _searchController = TextEditingController();
-  List<Destination> _filteredDestinations = [];
-  List<Destination> _allDestinations = [];
+  List<Property> _filteredProperties = [];
+  List<Property> _allProperties = [];
 
   @override
   void initState() {
     super.initState();
-    _allDestinations = MangystauDestinations.getDestinations();
-    _filteredDestinations = _allDestinations;
-    _searchController.addListener(_filterDestinations);
+    _allProperties = FeaturedProperties.getProperties();
+    _filteredProperties = _allProperties;
+    _searchController.addListener(_filterProperties);
   }
 
   @override
@@ -32,15 +32,16 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
     super.dispose();
   }
 
-  void _filterDestinations() {
+  void _filterProperties() {
     final query = _searchController.text.toLowerCase();
     setState(() {
       if (query.isEmpty) {
-        _filteredDestinations = _allDestinations;
+        _filteredProperties = _allProperties;
       } else {
-        _filteredDestinations = _allDestinations.where((destination) {
-          return destination.name.toLowerCase().contains(query) ||
-              destination.description.toLowerCase().contains(query);
+        _filteredProperties = _allProperties.where((property) {
+          return property.name.toLowerCase().contains(query) ||
+              property.description.toLowerCase().contains(query) ||
+              property.location.toLowerCase().contains(query);
         }).toList();
       }
     });
@@ -53,7 +54,7 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text('Маңғыстау облысы'),
+        title: const Text('Каталог объектілері'),
         actions: [
           IconButton(
             icon: const Icon(Icons.map, color: AppTheme.textColor),
@@ -63,7 +64,7 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                 context,
                 MaterialPageRoute(
                   builder: (context) => MapScreen(
-                    destinations: _allDestinations,
+                    properties: _allProperties,
                   ),
                 ),
               );
@@ -110,7 +111,7 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                 ),
               ),
               Expanded(
-                child: _filteredDestinations.isEmpty
+                child: _filteredProperties.isEmpty
                     ? Center(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -133,18 +134,18 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                       )
                     : ListView.builder(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        itemCount: _filteredDestinations.length,
+                        itemCount: _filteredProperties.length,
                         itemBuilder: (context, index) {
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 16),
-                            child: DestinationCard(
-                              destination: _filteredDestinations[index],
+                            child: PropertyCard(
+                              property: _filteredProperties[index],
                               onTap: () {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => DestinationDetailScreen(
-                                      destination: _filteredDestinations[index],
+                                    builder: (context) => PropertyDetailScreen(
+                                      property: _filteredProperties[index],
                                     ),
                                   ),
                                 );

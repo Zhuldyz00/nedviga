@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import '../../models/destination.dart';
+import '../../models/property.dart';
+import '../../theme/app_theme.dart';
 
 class MapScreen extends StatefulWidget {
-  final List<Destination> destinations;
-  final Destination? selectedDestination;
+  final List<Property> properties;
+  final Property? selectedProperty;
 
   const MapScreen({
     super.key,
-    required this.destinations,
-    this.selectedDestination,
+    required this.properties,
+    this.selectedProperty,
   });
 
   @override
@@ -19,16 +20,16 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> {
   final MapController _mapController = MapController();
-  Destination? _selectedDestination;
+  Property? _selectedProperty;
 
   @override
   void initState() {
     super.initState();
-    _selectedDestination = widget.selectedDestination;
-    if (_selectedDestination != null) {
+    _selectedProperty = widget.selectedProperty;
+    if (_selectedProperty != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _mapController.move(
-          LatLng(_selectedDestination!.latitude, _selectedDestination!.longitude),
+          LatLng(_selectedProperty!.latitude, _selectedProperty!.longitude),
           10.0,
         );
       });
@@ -37,9 +38,9 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final center = _selectedDestination != null
-        ? LatLng(_selectedDestination!.latitude, _selectedDestination!.longitude)
-        : LatLng(43.65, 51.2); // Маңғыстау облысының орталығы
+    final center = _selectedProperty != null
+        ? LatLng(_selectedProperty!.latitude, _selectedProperty!.longitude)
+        : LatLng(51.129, 71.43);
 
     return Scaffold(
       appBar: AppBar(
@@ -67,34 +68,34 @@ class _MapScreenState extends State<MapScreen> {
               ),
               onTap: (tapPosition, point) {
                 setState(() {
-                  _selectedDestination = null;
+                  _selectedProperty = null;
                 });
               },
             ),
             children: [
-              TileLayer(
-                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                userAgentPackageName: 'com.turizm.app',
-              ),
+                TileLayer(
+                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  userAgentPackageName: 'com.nedviga.app',
+                ),
               MarkerLayer(
-                markers: widget.destinations.map((destination) {
+                markers: widget.properties.map((property) {
                   return Marker(
-                    point: LatLng(destination.latitude, destination.longitude),
+                    point: LatLng(property.latitude, property.longitude),
                     width: 50,
                     height: 50,
                     child: GestureDetector(
                       onTap: () {
                         setState(() {
-                          _selectedDestination = destination;
+                          _selectedProperty = property;
                         });
                         _mapController.move(
-                          LatLng(destination.latitude, destination.longitude),
+                          LatLng(property.latitude, property.longitude),
                           12.0,
                         );
                       },
                       child: Container(
                         decoration: BoxDecoration(
-                          color: _selectedDestination?.id == destination.id
+                          color: _selectedProperty?.id == property.id
                               ? Colors.red
                               : Theme.of(context).colorScheme.primary,
                           shape: BoxShape.circle,
@@ -136,19 +137,19 @@ class _MapScreenState extends State<MapScreen> {
               ],
             ),
           ),
-          if (_selectedDestination != null)
+          if (_selectedProperty != null)
             Positioned(
               bottom: 0,
               left: 0,
               right: 0,
-              child: _buildDestinationInfo(_selectedDestination!),
+              child: _buildPropertyInfo(_selectedProperty!),
             ),
         ],
       ),
     );
   }
 
-  Widget _buildDestinationInfo(Destination destination) {
+  Widget _buildPropertyInfo(Property property) {
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(16),
@@ -172,7 +173,7 @@ class _MapScreenState extends State<MapScreen> {
             children: [
               Expanded(
                 child: Text(
-                  destination.name,
+                  property.name,
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -183,19 +184,31 @@ class _MapScreenState extends State<MapScreen> {
                 icon: const Icon(Icons.close),
                 onPressed: () {
                   setState(() {
-                    _selectedDestination = null;
+                    _selectedProperty = null;
                   });
                 },
               ),
             ],
           ),
           const SizedBox(height: 8),
+          Row(
+            children: [
+              const Icon(Icons.place, size: 16, color: Colors.grey),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  property.location,
+                  style: TextStyle(color: Colors.grey[600]),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
           Text(
-            destination.description,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[600],
-            ),
+            property.description,
+            style: TextStyle(fontSize: 14, color: Colors.grey[700]),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 12),
           Row(
@@ -203,10 +216,19 @@ class _MapScreenState extends State<MapScreen> {
               Icon(Icons.star, color: Colors.amber, size: 20),
               const SizedBox(width: 4),
               Text(
-                destination.rating.toString(),
+                property.rating.toStringAsFixed(1),
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                '${(property.price / 1_000_000).toStringAsFixed(1)} млн ₸',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.primaryColor,
                 ),
               ),
             ],
@@ -216,9 +238,9 @@ class _MapScreenState extends State<MapScreen> {
             width: double.infinity,
             child: ElevatedButton(
               onPressed: () {
-                Navigator.pop(context, destination);
+                Navigator.pop(context, property);
               },
-              child: const Text('Таңдау'),
+              child: const Text('Каталогтан ашу'),
             ),
           ),
         ],

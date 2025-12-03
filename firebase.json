@@ -1,17 +1,1 @@
-{
-  "firestore": {
-    "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
-  },
-  "flutter": {
-    "platforms": {
-      "android": {
-        "default": {
-          "projectId": "turizmappzerde",
-          "appId": "1:71949620557:android:d837d669900b30c50ed304",
-          "fileOutput": "android/app/google-services.json"
-        }
-      }
-    }
-  }
-}
+{"firestore":{"rules":"firestore.rules","indexes":"firestore.indexes.json"},"flutter":{"platforms":{"android":{"default":{"projectId":"nedviga-ab3d2","appId":"1:401012424796:android:928d8fb6b7bb2c3e6b6699","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"nedviga-ab3d2","configurations":{"android":"1:401012424796:android:928d8fb6b7bb2c3e6b6699","ios":"1:401012424796:ios:6d6b620a3500c1466b6699","macos":"1:401012424796:ios:6d6b620a3500c1466b6699","web":"1:401012424796:web:268f5456a67d5d9c6b6699","windows":"1:401012424796:web:4344be4e1ea97ecf6b6699"}}}}}}

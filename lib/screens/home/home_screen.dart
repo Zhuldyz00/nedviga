@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
-import '../../widgets/feature_card.dart';
-import '../../widgets/glass_card.dart';
-import '../../widgets/gradient_button.dart';
-import '../../data/mangystau_destinations.dart';
+import '../../data/featured_properties.dart';
+import '../../models/property.dart';
 import '../../theme/app_theme.dart';
 import '../../services/auth_service.dart';
-import '../information/information_screen.dart';
+import '../search/mortgage_screen.dart';
 import '../search/search_screen.dart';
-import '../booking/booking_screen.dart';
 import '../navigation/navigation_screen.dart';
 import '../communication/communication_screen.dart';
 import '../marketing/marketing_screen.dart';
-import '../information/destinations_screen.dart';
+import '../information/properties_screen.dart';
 import '../auth/auth_screen.dart';
 import '../admin/admin_messages_screen.dart';
 import '../profile/profile_screen.dart';
@@ -100,7 +97,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final destinations = MangystauDestinations.getDestinations().take(3).toList();
+    final properties = FeaturedProperties.getProperties().take(3).toList();
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundColor,
@@ -125,8 +122,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                 children: [
                                   Text(
                                     _authService.isAuthenticated && _userName != null
-                                        ? 'Сәлеметсіз бе, $_userName!'
-                                        : 'Сәлеметсіз бе!',
+                                        ? 'Сәлем, $_userName'
+                                        : 'Nedviga-ға қош келдіңіз',
                                     style: const TextStyle(
                                       fontSize: 28,
                                       fontWeight: FontWeight.bold,
@@ -137,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
-                                    'Маңғыстау облысын зерттеңіз',
+                                    'Жылжымайтын мүлікті табу, салыстыру және қаржыландыру',
                                     style: TextStyle(
                                       fontSize: 16,
                                       color: AppTheme.textSecondary,
@@ -186,7 +183,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             const Text(
-                              'Танымал орындар',
+                              'Таңдалған объектілер',
                               style: TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w600,
@@ -198,12 +195,12 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => const DestinationsScreen(),
+                                    builder: (context) => const PropertiesScreen(),
                                   ),
                                 );
                               },
                               child: const Text(
-                                'Барлығын көру',
+                                'Каталогқа өту',
                                 style: TextStyle(
                                   color: AppTheme.primaryColor,
                                 ),
@@ -221,9 +218,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.symmetric(horizontal: 24),
-                      itemCount: destinations.length,
+                      itemCount: properties.length,
                       itemBuilder: (context, index) {
-                        return _buildDestinationCard(destinations[index], index);
+                        return _buildPropertyPreviewCard(properties[index], index);
                       },
                     ),
                   ),
@@ -235,7 +232,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'Негізгі функциялар',
+                          'Платформа мүмкіндіктері',
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w600,
@@ -259,25 +256,22 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   Widget _buildPromoCarousel() {
     final promos = [
       {
-        'title': 'Жазғы арнайы ұсыныс',
-        'subtitle': 'Барлық қонақ үйлерде 20% жеңілдік',
-        'icon': Icons.hotel,
-        'color': Colors.blue,
-        'gradient': [Colors.blue[400]!, Colors.blue[600]!],
+        'title': '5% ипoтeкa',
+        'subtitle': 'Green mortgage бағдарламасы QazBuild банкінен',
+        'icon': Icons.percent,
+        'gradient': [const Color(0xFF4facfe), const Color(0xFF00f2fe)],
       },
       {
-        'title': 'Экскурсиялар',
-        'subtitle': 'Маңғыстау облысының ең танымал орындары',
-        'icon': Icons.explore,
-        'color': Colors.orange,
-        'gradient': [Colors.orange[400]!, Colors.orange[600]!],
+        'title': 'Skyline Residence',
+        'subtitle': 'EXPO ауданындағы премиум апартаменттер',
+        'icon': Icons.apartment,
+        'gradient': [const Color(0xFF43cea2), const Color(0xFF185a9d)],
       },
       {
-        'title': 'Жаңа маршруттар',
-        'subtitle': 'Қызықты саяхаттар мен тәжірибелер',
-        'icon': Icons.route,
-        'color': Colors.green,
-        'gradient': [Colors.green[400]!, Colors.green[600]!],
+        'title': 'Invest & Rent',
+        'subtitle': 'Сервистік апартаменттер 12% табыстылықпен',
+        'icon': Icons.trending_up,
+        'gradient': [const Color(0xFFF7971E), const Color(0xFFFFD200)],
       },
     ];
 
@@ -419,7 +413,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     );
   }
 
-  Widget _buildDestinationCard(destination, int index) {
+  Widget _buildPropertyPreviewCard(Property property, int index) {
     return TweenAnimationBuilder<double>(
       duration: Duration(milliseconds: 400 + (index * 100)),
       tween: Tween(begin: 0.0, end: 1.0),
@@ -435,80 +429,87 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         margin: const EdgeInsets.only(right: 16),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 2),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const DestinationsScreen(),
-                ),
-              );
-            },
-            borderRadius: BorderRadius.circular(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-                  child: Image.network(
-                    destination.imageUrl,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const PropertiesScreen(),
+              ),
+            );
+          },
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                child: Image.network(
+                  property.imageUrl,
+                  height: 160,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Container(
                     height: 160,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        height: 160,
-                        color: Colors.grey[200],
-                        child: const Icon(Icons.image, color: Colors.grey),
-                      );
-                    },
+                    color: Colors.grey[200],
+                    child: const Icon(Icons.apartment, color: Colors.grey),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        destination.name,
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                          color: AppTheme.textColor,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          const Icon(Icons.star, color: Colors.amber, size: 16),
-                          const SizedBox(width: 4),
-                          Text(
-                            destination.rating.toString(),
-                            style: const TextStyle(
-                              color: AppTheme.textSecondary,
-                              fontSize: 14,
-                            ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      property.name,
+                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        const Icon(Icons.place, size: 14, color: Colors.grey),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            property.location,
+                            style: TextStyle(color: Colors.grey[600], fontSize: 12),
                           ),
-                        ],
-                      ),
-                    ],
-                  ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Chip(
+                          label: Text('${property.rating.toStringAsFixed(1)} ★'),
+                          backgroundColor: Colors.amber.withOpacity(0.15),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          '${(property.price / 1_000_000).toStringAsFixed(1)} млн ₸',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: AppTheme.primaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -518,34 +519,39 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   Widget _buildFeaturesGrid(BuildContext context) {
     final features = [
       {
-        'title': 'Ақпарат',
-        'icon': Icons.info_outline,
-        'screen': const InformationScreen(),
+        'title': 'Каталог',
+        'description': 'Жобалар мен статустар',
+        'icon': Icons.layers_outlined,
+        'screen': const PropertiesScreen(),
+        'gradient': const [Color(0xFF5C6BC0), Color(0xFF3949AB)],
       },
       {
         'title': 'Іздеу',
+        'description': 'Фильтрлер және салыстыру',
         'icon': Icons.search,
         'screen': const SearchScreen(),
+        'gradient': const [Color(0xFF4DD0E1), Color(0xFF26A69A)],
       },
       {
-        'title': 'Брондау',
-        'icon': Icons.book_online,
-        'screen': const BookingScreen(),
+        'title': 'Ипотека',
+        'description': 'Банктер мен калькулятор',
+        'icon': Icons.account_balance,
+        'screen': const MortgageScreen(),
+        'gradient': const [Color(0xFF66BB6A), Color(0xFF43A047)],
       },
       {
-        'title': 'Карта',
-        'icon': Icons.map,
-        'screen': const NavigationScreen(),
-      },
-      {
-        'title': 'Чат',
-        'icon': Icons.chat_bubble_outline,
+        'title': 'Агенттер',
+        'description': 'Чат және help desk',
+        'icon': Icons.support_agent,
         'screen': const CommunicationScreen(),
+        'gradient': const [Color(0xFFFFA726), Color(0xFFF57C00)],
       },
       {
         'title': 'Маркетинг',
+        'description': 'Жарнама мен аналитика',
         'icon': Icons.campaign,
         'screen': const MarketingScreen(),
+        'gradient': const [Color(0xFFEC407A), Color(0xFFD81B60)],
       },
     ];
 
@@ -571,13 +577,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               child: Opacity(opacity: value, child: child),
             );
           },
-          child: _buildFeatureCard(
-            context,
-            feature['title'] as String,
-            feature['icon'] as IconData,
-            feature['screen'] as Widget,
-            index,
-          ),
+          child: _buildFeatureCard(context, feature, index),
         );
       },
     );
@@ -585,62 +585,71 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   Widget _buildFeatureCard(
     BuildContext context,
-    String title,
-    IconData icon,
-    Widget screen,
+    Map<String, dynamic> feature,
     int index,
   ) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => screen),
-            );
-          },
-          borderRadius: BorderRadius.circular(12),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppTheme.primaryColor.withOpacity(0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    icon,
-                    color: AppTheme.primaryColor,
-                    size: 28,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: AppTheme.textColor,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ],
+    final gradient = feature['gradient'] as List<Color>;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => feature['screen'] as Widget),
+          );
+        },
+        borderRadius: BorderRadius.circular(18),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: gradient,
             ),
+            boxShadow: [
+              BoxShadow(
+                color: gradient.first.withOpacity(0.3),
+                blurRadius: 15,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.15),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  feature['icon'] as IconData,
+                  color: Colors.white,
+                  size: 28,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                feature['title'] as String,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                feature['description'] as String,
+                style: TextStyle(
+                  color: Colors.white.withOpacity(0.85),
+                  fontSize: 12,
+                ),
+              ),
+            ],
           ),
         ),
       ),

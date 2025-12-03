@@ -14,7 +14,7 @@ class MarketingScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           const Text(
-            'Туроператорлар мен қонақ үйлерге',
+            'Девелоперлер мен агенттіктерге',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -22,8 +22,8 @@ class MarketingScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           MarketingCard(
-            title: 'Реклама орналастыру',
-            description: 'Сіздің қызметтеріңізді рекламалау',
+            title: 'Digital жарнама',
+            description: 'Каталогта және email-да орналастыру',
             icon: Icons.campaign,
             color: Colors.blue,
             onTap: () {
@@ -32,8 +32,8 @@ class MarketingScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           MarketingCard(
-            title: 'Арнайы ұсыныстар',
-            description: 'Арнайы ұсыныстар мен жеңілдіктер',
+            title: 'Сатылым кампаниялары',
+            description: 'Жеңілдіктер, кешбэк және трейд-ин сценарийлері',
             icon: Icons.local_offer,
             color: Colors.orange,
             onTap: () {
@@ -42,8 +42,8 @@ class MarketingScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           MarketingCard(
-            title: 'Статистика және аналитика',
-            description: 'Сіздің бизнес статистикасы',
+            title: 'Сатылым аналитикасы',
+            description: 'Лид ағымы мен брондау панелі',
             icon: Icons.analytics,
             color: Colors.green,
             onTap: () {
@@ -59,21 +59,21 @@ class MarketingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Реклама орналастыру'),
+        title: const Text('Digital жарнама'),
         content: const SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Реклама опциялары:'),
+              Text('Қолжетімді форматтар:'),
               SizedBox(height: 16),
-              Text('• Баннер рекламасы'),
-              Text('• Басты бетте орналастыру'),
-              Text('• Поиск нәтижелерінде көрсету'),
-              Text('• Email маркетинг'),
+              Text('• Басты бет және каталог баннерлері'),
+              Text('• Push және email жіберілімдер'),
+              Text('• Lead capture формалары'),
+              Text('• AR турларға демеушілік'),
               SizedBox(height: 16),
               Text('Байланыс:'),
-              Text('marketing@turizm.kz'),
+              Text('marketing@nedviga.app'),
             ],
           ),
         ),
@@ -100,35 +100,35 @@ class MarketingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Арнайы ұсыныстар'),
+        title: const Text('Сатылым кампаниялары'),
         content: const SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Қолжетімді ұсыныстар:'),
+              Text('Қолжетімді сценарийлер:'),
               SizedBox(height: 16),
               Card(
                 child: ListTile(
-                  leading: Icon(Icons.hotel, color: Colors.blue),
-                  title: Text('Қонақ үйлер'),
-                  subtitle: Text('20% жеңілдік'),
+                  leading: Icon(Icons.apartment, color: Colors.blue),
+                  title: Text('Launch promo'),
+                  subtitle: Text('Алғашқы 20 брондау · 5% жеңілдік'),
                 ),
               ),
               SizedBox(height: 8),
               Card(
                 child: ListTile(
-                  leading: Icon(Icons.flight, color: Colors.green),
-                  title: Text('Ұшақ билеттері'),
-                  subtitle: Text('15% жеңілдік'),
+                  leading: Icon(Icons.currency_exchange, color: Colors.green),
+                  title: Text('Trade-in'),
+                  subtitle: Text('Ескі пәтерді қабылдап, үстіне төлеу'),
                 ),
               ),
               SizedBox(height: 8),
               Card(
                 child: ListTile(
-                  leading: Icon(Icons.tour, color: Colors.orange),
-                  title: Text('Тур пакеттері'),
-                  subtitle: Text('25% жеңілдік'),
+                  leading: Icon(Icons.house, color: Colors.orange),
+                  title: Text('Ready-to-live'),
+                  subtitle: Text('Жиһаз және техника пакеті'),
                 ),
               ),
             ],
@@ -148,19 +148,18 @@ class MarketingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Статистика және аналитика'),
+        title: const Text('Сатылым аналитикасы'),
         content: const SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Қолжетімді статистика:'),
+              Text('Қолжетімді көрсеткіштер:'),
               SizedBox(height: 16),
-              Text('• Көрулер саны'),
-              Text('• Брондаулар саны'),
-              Text('• Конверсия коэффициенті'),
-              Text('• Пайдаланушылар пікірлері'),
-              Text('• Табыс статистикасы'),
+              Text('• Лидтер мен брондау динамикасы'),
+              Text('• Конверсия және қайнар көздері'),
+              Text('• Қызығушылық картасы (жоба/қала)'),
+              Text('• Ипотека статусы және төлем қабілеттілігі'),
             ],
           ),
         ),

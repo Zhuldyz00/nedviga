@@ -13,21 +13,21 @@ class ReviewsScreen extends StatelessWidget {
         id: '1',
         userName: 'Айгүл',
         rating: 5,
-        comment: 'Өте әдемі жер! Ұсынылады!',
+        comment: 'Skyline Residence – тапсыру сапасы жоғары, менеджерлер жедел жауап береді.',
         date: DateTime.now().subtract(const Duration(days: 2)),
       ),
       Review(
         id: '2',
         userName: 'Бауыржан',
         rating: 4,
-        comment: 'Жақсы сервис, бірақ бағасы биік.',
+        comment: 'Nomad Business Quarter-да орналасу өте ыңғайлы, бірақ паркинг бағасы жоғары.',
         date: DateTime.now().subtract(const Duration(days: 5)),
       ),
       Review(
         id: '3',
         userName: 'Мәдина',
         rating: 5,
-        comment: 'Керемет тәжірибе! Қайтадан келемін.',
+        comment: 'Botanical Loft жобасы ұнады, интерьер пакетіне бірден жазылып қойдық.',
         date: DateTime.now().subtract(const Duration(days: 7)),
       ),
     ];
@@ -71,7 +71,7 @@ class ReviewsScreen extends StatelessWidget {
             SizedBox(height: 16),
             TextField(
               decoration: InputDecoration(
-                labelText: 'Пікір',
+                labelText: 'Пікір немесе объект атауы',
               ),
               maxLines: 3,
             ),

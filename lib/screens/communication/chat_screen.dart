@@ -474,7 +474,6 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   Widget _buildMessageBubble(HelpDeskMessage message) {
-    final isUserMessage = message.userId == _authService.currentUser?.uid;
     final hasAdminResponse = message.adminResponse != null;
 
     return Column(

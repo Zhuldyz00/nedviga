@@ -8,15 +8,15 @@ class BookingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Брондау және төлем'),
+        title: const Text('Көрсетілім және брондау'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           BookingOptionCard(
-            title: 'Онлайн брондау',
-            description: 'Қонақ үй, билет, тур брондау',
-            icon: Icons.book_online,
+            title: 'Көрсетілімге жазылу',
+            description: 'Онлайн өтінім қалдырып, агентпен байланысу',
+            icon: Icons.event_available,
             color: Colors.blue,
             onTap: () {
               _showBookingDialog(context);
@@ -24,8 +24,8 @@ class BookingScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           BookingOptionCard(
-            title: 'Төлем жүйелері',
-            description: 'Электронды төлем жүйелері',
+            title: 'Төлем сценарийлері',
+            description: 'Kaspi, Халық, бөліп төлеу және кепіл шарттары',
             icon: Icons.payment,
             color: Colors.green,
             onTap: () {
@@ -34,9 +34,9 @@ class BookingScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           BookingOptionCard(
-            title: 'Төлем түбіртегі',
-            description: 'Төлем түбіртегін генерациялау',
-            icon: Icons.receipt,
+            title: 'Алдын ала келісім',
+            description: 'Резерв келісімшартын PDF ретінде алу',
+            icon: Icons.receipt_long,
             color: Colors.orange,
             onTap: () {
               _showReceiptDialog(context);
@@ -51,7 +51,7 @@ class BookingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Онлайн брондау'),
+        title: const Text('Көрсетілімге жазылу'),
         content: const SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -78,7 +78,7 @@ class BookingScreen extends StatelessWidget {
               SizedBox(height: 16),
               TextField(
                 decoration: InputDecoration(
-                  labelText: 'Күні',
+                  labelText: 'Қарау күні',
                 ),
                 readOnly: true,
               ),
@@ -94,10 +94,10 @@ class BookingScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Брондау сәтті аяқталды')),
+                const SnackBar(content: Text('Сұраныс сәтті жіберілді')),
               );
             },
-            child: const Text('Брондау'),
+            child: const Text('Жіберу'),
           ),
         ],
       ),
@@ -108,32 +108,32 @@ class BookingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Төлем жүйелері'),
+        title: const Text('Төлем сценарийлері'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.credit_card, color: Colors.blue),
-              title: const Text('Банк картасы'),
+              leading: const Icon(Icons.account_balance, color: Colors.blue),
+              title: const Text('Kaspi / Халық ипотекасы'),
               onTap: () {
                 Navigator.pop(context);
-                _processPayment(context, 'Банк картасы');
+                _processPayment(context, 'Ипотека банкі арқылы');
               },
             ),
             ListTile(
-              leading: const Icon(Icons.account_balance_wallet, color: Colors.green),
-              title: const Text('Kaspi.kz'),
+              leading: const Icon(Icons.swap_horiz, color: Colors.green),
+              title: const Text('Trade-in / бөліп төлеу'),
               onTap: () {
                 Navigator.pop(context);
-                _processPayment(context, 'Kaspi.kz');
+                _processPayment(context, 'Trade-in');
               },
             ),
             ListTile(
-              leading: const Icon(Icons.phone_android, color: Colors.orange),
-              title: const Text('Ұялы төлем'),
+              leading: const Icon(Icons.security, color: Colors.orange),
+              title: const Text('Қолма-қол + сейф'),
               onTap: () {
                 Navigator.pop(context);
-                _processPayment(context, 'Ұялы төлем');
+                _processPayment(context, 'Қолма-қол');
               },
             ),
           ],
@@ -152,8 +152,8 @@ class BookingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('$method арқылы төлем'),
-        content: const Text('Төлем сәтті аяқталды'),
+        title: Text('$method сценарийі'),
+        content: const Text('Менеджер сізбен детальдарды нақтылайды.'),
         actions: [
           ElevatedButton(
             onPressed: () => Navigator.pop(context),
@@ -168,18 +168,18 @@ class BookingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Төлем түбіртегі'),
+        title: const Text('Алдын ала келісім'),
         content: const SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Түбіртек №: 12345'),
+              Text('Келісім №: RZ-203'),
               SizedBox(height: 8),
-              Text('Күні: 15.01.2024'),
+              Text('Күні: 15.01.2025'),
               SizedBox(height: 8),
-              Text('Сома: 25,000 ₸'),
+              Text('Объект: Skyline Residence · 3 бөлмелі'),
               SizedBox(height: 8),
-              Text('Төлем түрі: Банк картасы'),
+              Text('Құн: 185 000 000 ₸'),
             ],
           ),
         ),
@@ -193,8 +193,8 @@ class BookingScreen extends StatelessWidget {
               // Print or save receipt
               Navigator.pop(context);
             },
-            icon: const Icon(Icons.print),
-            label: const Text('Басып шығару'),
+            icon: const Icon(Icons.picture_as_pdf),
+            label: const Text('PDF жүктеу'),
           ),
         ],
       ),

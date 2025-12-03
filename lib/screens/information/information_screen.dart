@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../widgets/info_item_card.dart';
-import 'destinations_screen.dart';
+import 'properties_screen.dart';
 import 'reviews_screen.dart';
 
 class InformationScreen extends StatelessWidget {
@@ -16,27 +16,27 @@ class InformationScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           InfoItemCard(
-            title: 'Туристік бағыттар мен нысандар',
-            description: 'Туристік бағыттар, нысандар туралы мәлімет',
-            icon: Icons.place,
+            title: 'Объектілер каталогы',
+            description: 'Жаңа тұрғын үй, townhouse және loft жобалары',
+            icon: Icons.apartment,
             color: Colors.blue,
             onTap: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const DestinationsScreen(),
+                  builder: (context) => const PropertiesScreen(),
                 ),
               );
             },
           ),
           const SizedBox(height: 16),
           InfoItemCard(
-            title: 'Климат, виза және көлік',
-            description: 'Климат, визалық режим, көлік кестесі',
-            icon: Icons.wb_sunny,
+            title: 'Құжаттар және процестер',
+            description: 'Ипотека, брондау, тапсырылу кезеңдері',
+            icon: Icons.description_outlined,
             color: Colors.orange,
             onTap: () {
-              _showClimateInfo(context);
+              _showProcessInfo(context);
             },
           ),
           const SizedBox(height: 16),
@@ -59,33 +59,33 @@ class InformationScreen extends StatelessWidget {
     );
   }
 
-  void _showClimateInfo(BuildContext context) {
+  void _showProcessInfo(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Климат, виза және көлік ақпараты'),
+        title: const Text('Құжаттар және процесс'),
         content: const SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Климат:',
+                'Ипотека:',
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
-              Text('Қазақстан континенттік климатқа ие. Жазда ыстық, қыста суық.'),
+              Text('• Бастапқы жарна 10-30%\n• Ставка 5-12%\n• Талап етілетін құжаттар: жеке куәлік, табыс анықтамасы, шот үзіндісі'),
               SizedBox(height: 16),
               Text(
-                'Визалық режим:',
+                'Брондау және шарттар:',
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
-              Text('Көптеген елдер үшін визасыз режим бар.'),
+              Text('• Онлайн брондау 24 сағатқа дейін сақталады\n• Шартқа қол қою үшін ЭЦҚ немесе кеңседе болу қажет'),
               SizedBox(height: 16),
               Text(
-                'Көлік:',
+                'Тапсыру және кепілдіктер:',
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
-              Text('Ұшақ, пойыз, автобус, такси қолжетімді.'),
+              Text('• Handover акты, техникалық паспорт\n• Кепілдік мерзімі — 24 айға дейін'),
             ],
           ),
         ),

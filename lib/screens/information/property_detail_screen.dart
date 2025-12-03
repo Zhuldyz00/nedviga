@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../models/destination.dart';
+import '../../models/property.dart';
 import '../map/map_screen.dart';
 
-class DestinationDetailScreen extends StatelessWidget {
-  final Destination destination;
+class PropertyDetailScreen extends StatelessWidget {
+  final Property property;
 
-  const DestinationDetailScreen({super.key, required this.destination});
+  const PropertyDetailScreen({super.key, required this.property});
 
   @override
   Widget build(BuildContext context) {
@@ -19,9 +19,9 @@ class DestinationDetailScreen extends StatelessWidget {
             pinned: true,
             flexibleSpace: FlexibleSpaceBar(
               background: Hero(
-                tag: 'destination_${destination.id}',
+                tag: 'property_${property.id}',
                 child: CachedNetworkImage(
-                  imageUrl: destination.imageUrl,
+                  imageUrl: property.imageUrl,
                   fit: BoxFit.cover,
                   placeholder: (context, url) => Shimmer.fromColors(
                     baseColor: Colors.grey[300]!,
@@ -53,7 +53,7 @@ class DestinationDetailScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          destination.name,
+                          property.name,
                           style: const TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
@@ -79,7 +79,7 @@ class DestinationDetailScreen extends StatelessWidget {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              destination.rating.toString(),
+                              property.rating.toStringAsFixed(1),
                               style: const TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 16,
@@ -92,17 +92,43 @@ class DestinationDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    destination.description,
+                    property.location,
+                    style: TextStyle(color: Colors.grey[600]),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    property.description,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.grey[700],
                       height: 1.5,
                     ),
                   ),
-                  if (destination.detailedDescription != null) ...[
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Бағасы', style: TextStyle(color: Colors.grey)),
+                          Text(
+                            '${(property.price / 1_000_000).toStringAsFixed(1)} млн ₸',
+                            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                      if (property.availableFrom != null)
+                        Chip(
+                          avatar: const Icon(Icons.calendar_today, size: 16),
+                          label: Text('Қол жетімді: ${property.availableFrom}'),
+                        ),
+                    ],
+                  ),
+                  if (property.details != null) ...[
                     const SizedBox(height: 24),
                     const Text(
-                      'Сипаттама',
+                      'Толық сипаттама',
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
@@ -110,7 +136,7 @@ class DestinationDetailScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      destination.detailedDescription!,
+                      property.details!,
                       style: TextStyle(
                         fontSize: 15,
                         color: Colors.grey[700],
@@ -118,11 +144,10 @@ class DestinationDetailScreen extends StatelessWidget {
                       ),
                     ),
                   ],
-                  if (destination.attractions != null &&
-                      destination.attractions!.isNotEmpty) ...[
+                  if (property.amenities.isNotEmpty) ...[
                     const SizedBox(height: 24),
                     const Text(
-                      'Негізгі нысандар',
+                      'Инфрақұрылым',
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
@@ -132,55 +157,15 @@ class DestinationDetailScreen extends StatelessWidget {
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
-                      children: destination.attractions!.map((attraction) {
+                      children: property.amenities.map((amenity) {
                         return Chip(
-                          label: Text(attraction),
+                          label: Text(amenity),
                           avatar: const Icon(
                             Icons.check_circle,
                             size: 18,
                           ),
                         );
                       }).toList(),
-                    ),
-                  ],
-                  if (destination.bestTimeToVisit != null) ...[
-                    const SizedBox(height: 24),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.blue.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.calendar_today,
-                            color: Colors.blue,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  'Ең жақсы уақыт',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  destination.bestTimeToVisit!,
-                                  style: TextStyle(
-                                    color: Colors.grey[700],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
                     ),
                   ],
                   const SizedBox(height: 24),
@@ -192,8 +177,8 @@ class DestinationDetailScreen extends StatelessWidget {
                           context,
                           MaterialPageRoute(
                             builder: (context) => MapScreen(
-                              destinations: [destination],
-                              selectedDestination: destination,
+                              properties: [property],
+                              selectedProperty: property,
                             ),
                           ),
                         );

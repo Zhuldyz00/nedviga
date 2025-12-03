@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../widgets/search_filter_card.dart';
-import 'hotels_screen.dart';
-import 'tickets_screen.dart';
+import 'mortgage_screen.dart';
+import 'residences_screen.dart';
 
 class SearchScreen extends StatelessWidget {
   const SearchScreen({super.key});
@@ -16,30 +16,30 @@ class SearchScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           SearchFilterCard(
-            title: 'Қонақ үйлерді іздеу',
-            description: 'Қонақ үйлерді іздеу және салыстыру',
-            icon: Icons.hotel,
-            color: Colors.blue,
+            title: 'Тұрғын кешендер',
+            description: 'Жаңа үйлер мен резиденцияларды салыстыру',
+            icon: Icons.apartment,
+            color: Colors.blueGrey,
             onTap: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const HotelsScreen(),
+                  builder: (context) => const ResidencesScreen(),
                 ),
               );
             },
           ),
           const SizedBox(height: 16),
           SearchFilterCard(
-            title: 'Билеттерді іздеу',
-            description: 'Ұшақ, пойыз билеттерін іздеу',
-            icon: Icons.flight,
-            color: Colors.green,
+            title: 'Ипотека және қаржыландыру',
+            description: 'Ставкалар, банктер және төлем калькуляторы',
+            icon: Icons.account_balance,
+            color: Colors.teal,
             onTap: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const TicketsScreen(),
+                  builder: (context) => const MortgageScreen(),
                 ),
               );
             },
@@ -73,18 +73,18 @@ class SearchScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Баға мен сапаны салыстыру'),
+        title: const Text('Объектілерді салыстыру'),
         content: const SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Салыстыру функциясы:'),
+              Text('Салыстыру параметрлері:'),
               SizedBox(height: 8),
-              Text('• Баға салыстыру'),
-              Text('• Сапа көрсеткіштері'),
-              Text('• Сервис деңгейі'),
-              Text('• Пайдаланушылар пікірлері'),
+              Text('• 1м² бағасы мен жалпы құн'),
+              Text('• Құрылыс кезеңі және тапсыру уақыты'),
+              Text('• Инфрақұрылым және сервистер'),
+              Text('• Ипотекалық шарттар'),
             ],
           ),
         ),
@@ -110,11 +110,11 @@ class SearchScreen extends StatelessWidget {
             children: [
               Text('Баға диапазоны'),
               SizedBox(height: 8),
-              Text('Рейтинг'),
+              Text('Локация және аудан'),
               SizedBox(height: 8),
-              Text('Орналасқан жері'),
+              Text('Құрылыс кезеңі'),
               SizedBox(height: 8),
-              Text('Қосымша сервистер'),
+              Text('Ипотека қолжетімділігі'),
             ],
           ),
         ),

@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 
 class AuthService {
   static final AuthService _instance = AuthService._internal();
@@ -112,23 +113,32 @@ class AuthService {
   // Обработка ошибок авторизации
   String _handleAuthError(dynamic error) {
     if (error is FirebaseAuthException) {
+      debugPrint('Firebase Auth Error Code: ${error.code}');
+      debugPrint('Firebase Auth Error Message: ${error.message}');
+      
       switch (error.code) {
         case 'weak-password':
-          return 'Құпия сөз тым әлсіз';
+          return 'Құпия сөз тым әлсіз (кемінде 6 символ)';
         case 'email-already-in-use':
-          return 'Бұл email қолданыста';
+          return 'Бұл email қолданыста. Кіруге өтіңіз.';
         case 'user-not-found':
-          return 'Пайдаланушы табылмады';
+          return 'Пайдаланушы табылмады. Тіркелуге өтіңіз.';
         case 'wrong-password':
           return 'Қате құпия сөз';
         case 'invalid-email':
-          return 'Жарамсыз email';
+          return 'Жарамсыз email форматы';
         case 'user-disabled':
           return 'Пайдаланушы деактивацияланған';
+        case 'operation-not-allowed':
+          return 'Бұл әдіс рұқсат етілмеген. Firebase Console-да Email/Password Authentication қосыңыз.';
+        case 'invalid-credential':
+          return 'Email немесе құпия сөз дұрыс емес';
+        case 'too-many-requests':
+          return 'Тым көп сұрау. Кейінірек қайталаңыз.';
         default:
-          return 'Қате орын алды: ${error.message}';
+          return 'Қате орын алды: ${error.code} - ${error.message ?? "Белгісіз қате"}';
       }
     }
-    return 'Белгісіз қате орын алды';
+    return 'Белгісіз қате орын алды: $error';
   }
 }

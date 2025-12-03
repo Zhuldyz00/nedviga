@@ -41,12 +41,12 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'YOUR_WEB_API_KEY',
-    appId: 'YOUR_WEB_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-    storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyCTI7ZcezOcjQy5N0ofqj5q_FeJoSMxabo',
+    appId: '1:71949620557:web:8399b4340db6c8380ed304',
+    messagingSenderId: '71949620557',
+    projectId: 'turizmappzerde',
+    authDomain: 'turizmappzerde.firebaseapp.com',
+    storageBucket: 'turizmappzerde.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
